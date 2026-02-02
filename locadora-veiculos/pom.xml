@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>br.edu.ifba</groupId>
+    <artifactId>locadora-veiculos</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.mariadb.jdbc</groupId>
+            <artifactId>mariadb-java-client</artifactId>
+            <version>3.3.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>21.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>21.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>br.edu.ifba.inf008.App</mainClass>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>default-jar</id>
+                        <phase>package</phase>
+                        <goals><goal>jar</goal></goals>
+                        <configuration>
+                            <excludes>
+                                <exclude>**/plugins/*Plugin.class</exclude>
+                            </excludes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>plugin-suv</id>
+                        <phase>package</phase>
+                        <goals><goal>jar</goal></goals>
+                        <configuration>
+                            <classifier>SUV</classifier>
+                            <finalName>SUVPlugin</finalName>
+                            <outputDirectory>${project.build.directory}/plugins</outputDirectory>
+                            <includes><include>**/plugins/SUVPlugin.class</include></includes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>plugin-economy</id>
+                        <phase>package</phase>
+                        <goals><goal>jar</goal></goals>
+                        <configuration>
+                            <classifier>Economy</classifier>
+                            <finalName>EconomyPlugin</finalName>
+                            <outputDirectory>${project.build.directory}/plugins</outputDirectory>
+                            <includes><include>**/plugins/EconomyPlugin.class</include></includes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>plugin-compact</id>
+                        <phase>package</phase>
+                        <goals><goal>jar</goal></goals>
+                        <configuration>
+                            <classifier>Compact</classifier>
+                            <finalName>CompactPlugin</finalName>
+                            <outputDirectory>${project.build.directory}/plugins</outputDirectory>
+                            <includes><include>**/plugins/CompactPlugin.class</include></includes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>plugin-luxury</id>
+                        <phase>package</phase>
+                        <goals><goal>jar</goal></goals>
+                        <configuration>
+                            <classifier>Luxury</classifier>
+                            <finalName>LuxuryPlugin</finalName>
+                            <outputDirectory>${project.build.directory}/plugins</outputDirectory>
+                            <includes><include>**/plugins/LuxuryPlugin.class</include></includes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>plugin-van</id>
+                        <phase>package</phase>
+                        <goals><goal>jar</goal></goals>
+                        <configuration>
+                            <classifier>Van</classifier>
+                            <finalName>VanPlugin</finalName>
+                            <outputDirectory>${project.build.directory}/plugins</outputDirectory>
+                            <includes><include>**/plugins/VanPlugin.class</include></includes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>plugin-electric</id>
+                        <phase>package</phase>
+                        <goals><goal>jar</goal></goals>
+                        <configuration>
+                            <classifier>Electric</classifier>
+                            <finalName>ElectricPlugin</finalName>
+                            <outputDirectory>${project.build.directory}/plugins</outputDirectory>
+                            <includes><include>**/plugins/ElectricPlugin.class</include></includes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>plugin-relatorio1</id>
+                        <phase>package</phase>
+                        <goals><goal>jar</goal></goals>
+                        <configuration>
+                            <classifier>Relatorio1</classifier>
+                            <finalName>Relatorio1Plugin</finalName>
+                            <outputDirectory>${project.build.directory}/plugins</outputDirectory>
+                            <includes><include>**/plugins/Relatorio1Plugin.class</include></includes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>plugin-relatorio2</id>
+                        <phase>package</phase>
+                        <goals><goal>jar</goal></goals>
+                        <configuration>
+                            <classifier>Relatorio2</classifier>
+                            <finalName>Relatorio2Plugin</finalName>
+                            <outputDirectory>${project.build.directory}/plugins</outputDirectory>
+                            <includes><include>**/plugins/Relatorio2Plugin.class</include></includes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
